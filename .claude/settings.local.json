@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "PowerShell($apiKey = $env:ANTHROPIC_API_KEY; if \\($apiKey\\) { \"API key found\" } else { \"No API key in environment\" })",
+      "PowerShell(try { $response = Invoke-WebRequest -Uri \"https://api.anthropic.com/v1/design/h/XrxBx1_zemWSHZmOfk0ikA\" -MaximumRedirection 5 -ErrorAction Stop; $response.StatusCode; $response.Content | Select-Object -First 2000 } catch { \"Error: $_\"; $_.Exception.Response.StatusCode })",
+      "Bash(npx --version)",
+      "Bash(npx serve *)"
+    ]
+  }
+}
