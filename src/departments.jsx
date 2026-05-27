@@ -3,7 +3,7 @@
 const DEPARTMENT_DATA = {
   cse: {
     name: "Computer Science Engineering",
-    short: "CSE",
+    short: "CSE", img: "https://sincet.ac.in/images/news_and_events/dcse.jpeg",
     tagline: "Where ideas become software, software becomes products, and graduates become engineers companies fight to hire.",
     hod: "Dr. S. Anitha · M.Tech, PhD (Anna University)",
     seats: 120, founded: 2009, faculty: 28, accred: "NBA Accredited · Tier 1",
@@ -21,7 +21,7 @@ const DEPARTMENT_DATA = {
   },
   aids: {
     name: "AI & Data Science",
-    short: "AI&DS",
+    short: "AI&DS", img: "https://sincet.ac.in/images/news_and_events/datascience.jpeg",
     tagline: "The youngest, fastest-growing department — applied AI, data engineering, and the modelling skills companies pay a premium for.",
     hod: "Dr. P. Lakshmi · M.E., PhD (IIIT Hyderabad)",
     seats: 60, founded: 2022, faculty: 14, accred: "AICTE Approved",
@@ -39,7 +39,7 @@ const DEPARTMENT_DATA = {
   },
   it: {
     name: "Information Technology",
-    short: "IT",
+    short: "IT", img: "https://sincet.ac.in/images/news_and_events/it.jpeg",
     tagline: "The application-and-systems engineering department — full-stack, devops, security and the practical side of computing.",
     hod: "Dr. K. Sundararajan · M.Tech, PhD",
     seats: 60, founded: 2010, faculty: 16, accred: "NBA Accredited",
@@ -57,7 +57,7 @@ const DEPARTMENT_DATA = {
   },
   ece: {
     name: "Electronics & Communication",
-    short: "ECE",
+    short: "ECE", img: "https://sincet.ac.in/images/news_and_events/ece.jpeg",
     tagline: "Where hardware meets software — embedded systems, VLSI, IoT, wireless networks and the silicon revolution.",
     hod: "Dr. M. Rajesh · M.E., PhD (IIT Madras)",
     seats: 60, founded: 2009, faculty: 18, accred: "NBA Accredited · Tier 1",
@@ -75,7 +75,7 @@ const DEPARTMENT_DATA = {
   },
   eee: {
     name: "Electrical & Electronics",
-    short: "EEE",
+    short: "EEE", img: "https://sincet.ac.in/images/news_and_events/deee.jpeg",
     tagline: "Powering the EV, renewables and automation industries — from grid systems to battery management.",
     hod: "Dr. V. Sundaram · M.E., PhD",
     seats: 60, founded: 2009, faculty: 14, accred: "AICTE Approved",
@@ -93,7 +93,7 @@ const DEPARTMENT_DATA = {
   },
   mech: {
     name: "Mechanical Engineering",
-    short: "MECH",
+    short: "MECH", img: "https://sincet.ac.in/images/news_and_events/mechanical.jpeg",
     tagline: "Designing, building and manufacturing — from EV drivetrains to robotic assembly lines.",
     hod: "Dr. R. Sivakumar · M.E., PhD",
     seats: 60, founded: 2009, faculty: 18, accred: "NBA Accredited",
@@ -111,7 +111,7 @@ const DEPARTMENT_DATA = {
   },
   civil: {
     name: "Civil Engineering",
-    short: "CIVIL",
+    short: "CIVIL", img: "https://sincet.ac.in/images/news_and_events/info.jpeg",
     tagline: "Building the cities and infrastructure of the next century — smart structures, sustainable design, green construction.",
     hod: "Dr. T. Devanand · M.E., PhD",
     seats: 60, founded: 2010, faculty: 12, accred: "AICTE Approved",
@@ -129,7 +129,7 @@ const DEPARTMENT_DATA = {
   },
   sh: {
     name: "Science & Humanities",
-    short: "S&H",
+    short: "S&H", img: "https://sincet.ac.in/images/news_and_events/college.jpg",
     tagline: "The foundation that holds every engineering program together — mathematics, sciences, communication and language.",
     hod: "Dr. K. Mahalakshmi · M.Sc, PhD",
     seats: 0, founded: 2009, faculty: 32, accred: "—",
@@ -142,7 +142,7 @@ const DEPARTMENT_DATA = {
   },
   mba: {
     name: "Management Studies",
-    short: "MBA",
+    short: "MBA", img: "https://sincet.ac.in/images/news_and_events/mba.jpeg",
     tagline: "An MBA built for engineers — analytics, technology management and the business of innovation.",
     hod: "Dr. A. Rajendran · MBA, PhD",
     seats: 60, founded: 2015, faculty: 12, accred: "AICTE Approved",
@@ -185,14 +185,7 @@ const DepartmentsListPage = ({ go }) => (
               <a key={d.key} href="#" className="dept-card" onClick={(e) => { e.preventDefault(); go("department:" + d.key); }}>
                 <div className="img">
                   <div className="img-tag">{d.short}</div>
-                  <div className="img-label">AI visual · {d.name}</div>
-                  <svg viewBox="0 0 200 150" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: .45 }}>
-                    <g stroke="rgba(255,255,255,.5)" fill="none">
-                      <circle cx={40 + i * 14} cy="75" r="42" />
-                      <path d={`M${5 + i * 8} 130 L${190 - i * 6} 30`} />
-                      <rect x={120 - i * 5} y="20" width="50" height="50" />
-                    </g>
-                  </svg>
+                  {data.img && <img src={data.img} alt={d.name} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.7 }} />}
                 </div>
                 <div className="body">
                   <h3>{d.name}</h3>
@@ -269,7 +262,7 @@ const DepartmentDetailPage = ({ deptKey, go }) => {
                 </div>
               </div>
             </div>
-            <AIImage label={d.name + " · Department visual"} aspect="4/5" tone={["navy", "blue", "emerald", "light"][deptKey.charCodeAt(0) % 4]} />
+            <AIImage label={d.name + " · Department visual"} aspect="4/5" tone={["navy", "blue", "emerald", "light"][deptKey.charCodeAt(0) % 4]} src={d.img} />
           </div>
         </div>
       </section>
@@ -329,7 +322,7 @@ const DepartmentDetailPage = ({ deptKey, go }) => {
           <div className="grid-3">
             {d.labs.map((lab, i) => (
               <div key={lab} className="card card-hover" style={{ overflow: "hidden" }}>
-                <AIImage label={lab} aspect="16/10" tone={["navy", "blue", "emerald", "light"][i % 4]} style={{ borderRadius: 0 }} />
+                <AIImage label={lab} aspect="16/10" tone={["navy", "blue", "emerald", "light"][i % 4]} src={["https://sincet.ac.in/images/news_and_events/coe.jpg","https://sincet.ac.in/images/news_and_events/skill_lab.jpg","https://sincet.ac.in/images/news_and_events/coes.jpg","https://sincet.ac.in/images/news_and_events/skill_lapss.jpg","https://sincet.ac.in/images/news_and_events/ece.jpeg","https://sincet.ac.in/images/news_and_events/ece2.jpeg"][i % 6]} style={{ borderRadius: 0 }} />
                 <div className="card-pad">
                   <h4 style={{ fontSize: 17, fontWeight: 600 }}>{lab}</h4>
                   <p className="text-muted text-small mt-2">Equipped with industry-standard tooling and dedicated lab assistants. Open beyond class hours.</p>

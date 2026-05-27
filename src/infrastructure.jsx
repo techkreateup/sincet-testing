@@ -2,18 +2,18 @@
 
 const InfrastructurePage = ({ go }) => {
   const infraItems = [
-    { i: "cpu", h: "Smart classrooms", b: "Connected boards, lecture capture, student response systems.", n: "48", l: "rooms" },
-    { i: "flask", h: "Laboratories", b: "Department-specific labs with industry-standard tooling.", n: "42", l: "labs" },
-    { i: "book", h: "Central library", b: "60K volumes, 8K e-resources, IEEE & Springer access.", n: "60K", l: "books" },
-    { i: "sparkle", h: "Innovation centre", b: "Maker-space with PCB fab, 3D printing, robotics.", n: "1", l: "hub" },
-    { i: "code", h: "Computer centres", b: "Open-access labs, 600+ workstations, 24×7.", n: "600+", l: "workstations" },
-    { i: "users", h: "Auditorium", b: "1,200-seat air-conditioned auditorium with HD broadcast.", n: "1,200", l: "seats" },
-    { i: "chat", h: "Seminar halls", b: "Six halls of 150 seats, equipped for hybrid sessions.", n: "6", l: "halls" },
-    { i: "award", h: "Sports facilities", b: "Outdoor & indoor courts, 400m track, gym, pool.", n: "12", l: "venues" },
-    { i: "home", h: "Hostel facilities", b: "4 hostels, 1,200 beds, mess, common rooms.", n: "1,200", l: "beds" },
-    { i: "bus", h: "Transportation", b: "30 buses across 40 routes in Nagapattinam district.", n: "40", l: "routes" },
-    { i: "leaf", h: "Medical support", b: "On-campus infirmary + tie-up with two city hospitals.", n: "24×7", l: "support" },
-    { i: "shield", h: "Safety & security", b: "CCTV across campus, controlled access, women's safety cell.", n: "24×7", l: "watch" },
+    { i: "cpu", h: "Smart classrooms", b: "Connected boards, lecture capture, student response systems.", n: "48", l: "rooms", src: "https://sincet.ac.in/images/news_and_events/skill_lab.jpg" },
+    { i: "flask", h: "Laboratories", b: "Department-specific labs with industry-standard tooling.", n: "42", l: "labs", src: "https://sincet.ac.in/images/news_and_events/coe.jpg" },
+    { i: "book", h: "Central library", b: "60K volumes, 8K e-resources, IEEE & Springer access.", n: "60K", l: "books", src: "https://sincet.ac.in/images/news_and_events/college.jpg" },
+    { i: "sparkle", h: "Innovation centre", b: "Maker-space with PCB fab, 3D printing, robotics.", n: "1", l: "hub", src: "https://sincet.ac.in/images/news_and_events/coes.jpg" },
+    { i: "code", h: "Computer centres", b: "Open-access labs, 600+ workstations, 24×7.", n: "600+", l: "workstations", src: "https://sincet.ac.in/images/news_and_events/skill_lapss.jpg" },
+    { i: "users", h: "Auditorium", b: "1,200-seat air-conditioned auditorium with HD broadcast.", n: "1,200", l: "seats", src: "https://sincet.ac.in/images/news_and_events/opening_ceremony.jpg" },
+    { i: "chat", h: "Seminar halls", b: "Six halls of 150 seats, equipped for hybrid sessions.", n: "6", l: "halls", src: "https://sincet.ac.in/images/news_and_events/one-day-workshop.jpg" },
+    { i: "award", h: "Sports facilities", b: "Outdoor & indoor courts, 400m track, gym, pool.", n: "12", l: "venues", src: "https://sincet.ac.in/images/news_and_events/sports_boys.jpg" },
+    { i: "home", h: "Hostel facilities", b: "4 hostels, 1,200 beds, mess, common rooms.", n: "1,200", l: "beds", src: "https://sincet.ac.in/images/news_and_events/college_2.jpg" },
+    { i: "bus", h: "Transportation", b: "30 buses across 40 routes in Nagapattinam district.", n: "40", l: "routes", src: "https://sincet.ac.in/images/news_and_events/college_3.jpg" },
+    { i: "leaf", h: "Medical support", b: "On-campus infirmary + tie-up with two city hospitals.", n: "24×7", l: "support", src: "https://sincet.ac.in/images/news_and_events/college_1.jpg" },
+    { i: "shield", h: "Safety & security", b: "CCTV across campus, controlled access, women's safety cell.", n: "24×7", l: "watch", src: "https://sincet.ac.in/images/news_and_events/new-shield.jpg" },
   ];
 
   return (
@@ -41,7 +41,7 @@ const InfrastructurePage = ({ go }) => {
           <div className="grid-3">
             {infraItems.map(t => (
               <div key={t.h} className="card card-hover" style={{ overflow: "hidden" }}>
-                <AIImage label={t.h} aspect="16/10" tone={["navy", "blue", "emerald", "light"][infraItems.indexOf(t) % 4]} style={{ borderRadius: 0 }} />
+                <AIImage label={t.h} aspect="16/10" tone={["navy", "blue", "emerald", "light"][infraItems.indexOf(t) % 4]} src={t.src} style={{ borderRadius: 0 }} />
                 <div className="card-pad">
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <h3 style={{ fontSize: 18, fontWeight: 600 }}>{t.h}</h3>

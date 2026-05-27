@@ -46,7 +46,7 @@ const Icon = ({ name, size = 18, stroke = "currentColor", className = "" }) => {
     linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-13h4v2a4 4 0 0 1 2-2z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>,
     youtube: <><rect x="2" y="5" width="20" height="14" rx="4" /><polygon points="10 9 16 12 10 15 10 9" /></>,
     twitter: <path d="M22 5a8 8 0 0 1-2.4.7 4 4 0 0 0 1.8-2.2 8 8 0 0 1-2.6 1A4 4 0 0 0 12 8a11 11 0 0 1-8-4 4 4 0 0 0 1.2 5.3 4 4 0 0 1-1.8-.5v.1a4 4 0 0 0 3.2 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.8 2.8 8 8 0 0 1-5 1.7A11 11 0 0 0 9 19c7 0 11-6 11-11v-.5A8 8 0 0 0 22 5z" />,
-    wa: <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 3.3z M9 10a3 3 0 0 0 5 2l1 1a5 5 0 0 1-7-7l1 1a3 3 0 0 0 0 3z" />,
+    wa: <><path d="M3 21l1.65-3.8A9 9 0 1 1 6.8 18.4z" /><path d="M9.5 8.5h.4c.9 0 1.6.6 1.6 1.4v.7c0 .6-.5 1.1-1.1 1.3.1.6.5 1.2 1 1.7.5.5 1.1.9 1.7 1 .2-.6.7-1.1 1.3-1.1h.7c.8 0 1.4.7 1.4 1.6v.4c0 .9-.7 1.6-1.6 1.6C11 17 7 13 7 9.1c0-.9.7-1.6 1.6-1.6z" /></>,
     menu: <><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></>,
     trophy: <><path d="M6 3h12v5a6 6 0 0 1-12 0V3z" /><path d="M6 5H3v2a3 3 0 0 0 3 3" /><path d="M18 5h3v2a3 3 0 0 1-3 3" /><path d="M12 14v4" /><path d="M8 21h8" /><path d="M10 18h4" /></>,
     camera: <><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></>,
@@ -63,8 +63,15 @@ const Icon = ({ name, size = 18, stroke = "currentColor", className = "" }) => {
   );
 };
 
-/* AI image placeholder — maroon/gold gradient tones */
-const AIImage = ({ label, aspect = "16/9", className = "", tone = "maroon", style }) => {
+/* AI image placeholder — maroon/gold gradient tones; pass src for a real photo */
+const AIImage = ({ label, aspect = "16/9", className = "", tone = "maroon", style, src }) => {
+  if (src) {
+    return (
+      <div className={"ai-img " + className} style={{ aspectRatio: aspect, ...style }}>
+        <img src={src} alt={label} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      </div>
+    );
+  }
   const tones = {
     maroon: { bg: "var(--navy-900)", g1: "rgba(139,31,31,.5)", g2: "rgba(184,134,45,.3)" },
     gold: { bg: "#2A2218", g1: "rgba(184,134,45,.5)", g2: "rgba(139,31,31,.25)" },
@@ -225,6 +232,55 @@ const TestimonialSlider = ({ testimonials }) => {
   );
 };
 
+/* Company logo domains — Clearbit API */
+const COMPANY_DOMAINS = {
+  "TCS": "tcs.com", "Infosys": "infosys.com", "Wipro": "wipro.com",
+  "Cognizant": "cognizant.com", "Zoho": "zoho.com", "HCL": "hcltech.com",
+  "Capgemini": "capgemini.com", "Mindtree": "ltimindtree.com",
+  "L&T": "larsentoubro.com", "Bosch": "bosch.com", "Hexaware": "hexaware.com",
+  "Mahindra": "mahindra.com", "TVS Motors": "tvsmotor.com",
+  "Hyundai": "hyundai.com", "Tech Mahindra": "techmahindra.com",
+  "Accenture": "accenture.com", "Mu Sigma": "mu-sigma.com",
+  "Freshworks": "freshworks.com", "Fractal": "fractal.ai",
+  "Tessolve": "tessolve.com", "Renesas": "renesas.com",
+  "ZS": "zs.com", "TI": "ti.com", "Tiger Analytics": "tigeranalytics.com",
+  "Amazon": "amazon.com", "Google": "google.com", "Microsoft": "microsoft.com",
+  "IBM": "ibm.com", "Deloitte": "deloitte.com", "Samsung": "samsung.com",
+  "Tata Motors": "tatamotors.com", "Sutherland": "sutherlandglobal.com",
+  "Temenos": "temenos.com", "CGI": "cgi.com", "NTT Data": "nttdata.com",
+};
+
+const CompanyLogo = ({ name, height = 32, showName = false, style: extStyle = {} }) => {
+  const domain = COMPANY_DOMAINS[name];
+  const sources = domain ? [
+    `https://logo.clearbit.com/${domain}`,
+    `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+  ] : [];
+  const [idx, setIdx] = useState(0);
+  const abbr = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  const src = sources[idx];
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, ...extStyle }}>
+      {src
+        ? <img
+            src={src}
+            alt={name}
+            height={height}
+            style={{ maxWidth: height * 3.5, objectFit: "contain", display: "block", borderRadius: 4 }}
+            onError={() => setIdx(i => i + 1)}
+          />
+        : <div style={{
+            width: height, height: height, borderRadius: 8,
+            background: "var(--bg-3)", display: "grid", placeItems: "center",
+            fontFamily: "var(--font-display)", fontWeight: 800,
+            fontSize: height * 0.38, color: "var(--ink-3)", flexShrink: 0,
+          }}>{abbr}</div>
+      }
+      {showName && <span style={{ fontSize: 11, fontWeight: 600, color: "var(--ink-3)", textAlign: "center", lineHeight: 1.3 }}>{name}</span>}
+    </div>
+  );
+};
+
 /* Recruiter logo carousel */
 const RecruiterCarousel = ({ names }) => {
   const doubled = [...names, ...names];
@@ -232,11 +288,8 @@ const RecruiterCarousel = ({ names }) => {
     <div className="recruiter-carousel">
       <div className="recruiter-carousel-track">
         {doubled.map((n, i) => (
-          <div key={i} className="recruiter-carousel-item">
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-              <div style={{ width: 36, height: 36, borderRadius: 10, background: "var(--bg-3)", display: "grid", placeItems: "center", fontWeight: 800, fontSize: 14, color: "var(--ink-3)" }}>{n[0]}</div>
-              <span style={{ fontSize: 11 }}>{n}</span>
-            </div>
+          <div key={i} className="recruiter-carousel-item" title={n}>
+            <CompanyLogo name={n} height={32} showName={true} />
           </div>
         ))}
       </div>
@@ -244,4 +297,4 @@ const RecruiterCarousel = ({ names }) => {
   );
 };
 
-Object.assign(window, { Icon, AIImage, Counter, FadeIn, SectionTag, LogoPlaceholder, GoldLine, SectionReveal, AnimatedJourneyLine, TestimonialSlider, RecruiterCarousel });
+Object.assign(window, { Icon, AIImage, Counter, FadeIn, SectionTag, LogoPlaceholder, GoldLine, SectionReveal, AnimatedJourneyLine, TestimonialSlider, RecruiterCarousel, CompanyLogo });

@@ -3,13 +3,17 @@
 const NAV_ITEMS = [
 { key: "home", label: "Home" },
 { key: "about", label: "About" },
-{ key: "academics", label: "Academics" },
 { key: "departments", label: "Departments", mega: true },
+{ key: "library", label: "Library" },
 { key: "admissions", label: "Admissions" },
 { key: "placements", label: "Placements" },
-{ key: "campus", label: "Campus Life" },
+{ key: "campus", label: "Facilities" },
+{ key: "research", label: "Research" },
+{ key: "iqac", label: "IQAC" },
+{ key: "naac", label: "NAAC" },
+{ key: "careers", label: "Careers" },
+{ key: "coe", label: "COE" },
 { key: "elite", label: "ELITE", highlight: true },
-{ key: "events", label: "Events" },
 { key: "alumni", label: "Alumni" },
 { key: "contact", label: "Contact" }];
 
@@ -45,6 +49,7 @@ const Topbar = () =>
       <div className="topbar-right">
         <a href="#"><Icon name="phone" size={13} /> +91 4365 235 555</a>
         <a href="#"><Icon name="mail" size={13} /> admissions@sincet.ac.in</a>
+        <a href="https://sirissacnewtoneducationalinstitutions.in/cms/authentication" target="_blank" rel="noopener" style={{ color: "#e0d87c" }}><Icon name="award" size={13} /> ERP Login</a>
         <a href="#" style={{ color: "#9ce0b3" }}><Icon name="wa" size={13} /> WhatsApp</a>
       </div>
     </div>
@@ -137,9 +142,11 @@ const Footer = ({ go }) =>
         </div>
         <div>
           <h5>Explore</h5>
-          {["About", "Academics", "Departments", "Admissions", "Placements", "Research"].map((x) =>
+          {["About", "Library", "Admissions", "Placements", "Research", "Careers"].map((x) =>
         <a key={x} href="#" onClick={(e) => {e.preventDefault();go(x.toLowerCase());}}>{x}</a>
         )}
+          <a href="#" onClick={(e) => {e.preventDefault();go("gallery");}}>Gallery</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("nirf");}}>NIRF</a>
         </div>
         <div>
           <h5>Departments</h5>
@@ -151,9 +158,10 @@ const Footer = ({ go }) =>
           <h5>Quick Access</h5>
           <a href="#" onClick={(e) => {e.preventDefault();go("downloads");}}>Downloads</a>
           <a href="#" onClick={(e) => {e.preventDefault();go("notice");}}>Notice Board</a>
-          <a href="#" onClick={(e) => {e.preventDefault();go("elite");}}>ELITE Community</a>
-          <a href="#" onClick={(e) => {e.preventDefault();go("clubs");}}>Clubs</a>
-          <a href="#" onClick={(e) => {e.preventDefault();go("alumni");}}>Alumni Network</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("iqac");}}>IQAC</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("naac");}}>NAAC</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("coe");}}>COE / Exams</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("gallery");}}>Gallery</a>
           <a href="#" onClick={(e) => {e.preventDefault();go("contact");}}>Contact</a>
         </div>
         <div>
@@ -182,8 +190,9 @@ const Footer = ({ go }) =>
           <a href="#" onClick={(e) => {e.preventDefault();go("policies");}}>Privacy</a>
           <a href="#" onClick={(e) => {e.preventDefault();go("policies");}}>Terms</a>
           <a href="#" onClick={(e) => {e.preventDefault();go("policies");}}>Anti-Ragging</a>
-          <a href="#" onClick={(e) => {e.preventDefault();go("policies");}}>IQAC</a>
-          <a href="#" onClick={(e) => {e.preventDefault();go("policies");}}>NIRF / NAAC</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("iqac");}}>IQAC</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("nirf");}}>NIRF</a>
+          <a href="#" onClick={(e) => {e.preventDefault();go("naac");}}>NAAC</a>
         </div>
       </div>
     </div>
@@ -192,10 +201,48 @@ const Footer = ({ go }) =>
 
 const FloatingCTA = ({ go }) =>
 <div className="float-cta">
-    <a href="#" className="fab wa" title="WhatsApp" aria-label="WhatsApp enquiry"><Icon name="wa" size={22} /></a>
+    <a href="#" className="fab wa" title="WhatsApp" aria-label="WhatsApp enquiry">
+      <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-1.173.166-.695.166-1.29.116-1.416-.049-.124-.183-.198-.38-.297z"/>
+      </svg>
+    </a>
     <a href="#" className="fab call" title="Call" aria-label="Call admissions"><Icon name="phone" size={20} /></a>
     <a href="#" className="fab apply" title="Apply" aria-label="Apply now" onClick={(e) => {e.preventDefault();go("admissions");}}><Icon name="sparkle" size={20} /></a>
   </div>;
 
+const ANNOUNCEMENTS = [
+  { text: "Autonomous Status Conferred by UGC and Anna University.", isNew: true },
+  { text: "Project Work Viva-Voce Examination: 27.05.2026 for all U.G. and P.G. programmes (for CSE: 27.05.2026 and 29.05.2026)", isNew: true },
+  { text: "End Semester Practical Examinations: 29.05.2026 to 04.06.2026", isNew: true },
+  { text: "End Semester Theory Examinations: 5.6.2026 to 6.7.2026", isNew: true },
+];
 
-Object.assign(window, { Topbar, Navbar, Footer, FloatingCTA, DEPARTMENTS, NAV_ITEMS, VISITOR_LABELS });
+const AnnouncementBanner = ({ go }) => {
+  const [closed, setClosed] = useState(false);
+  if (closed) return null;
+  const items = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS];
+  return (
+    <div className="announce-bar" role="marquee" aria-label="Announcements">
+      <div className="announce-label">
+        <Icon name="bell" size={13} />
+        <span>ANNOUNCEMENTS</span>
+      </div>
+      <div className="announce-track-wrap">
+        <div className="announce-track">
+          {items.map((a, i) => (
+            <span key={i} className="announce-item">
+              {a.isNew && <span className="announce-new">NEW</span>}
+              {a.text}
+              <span className="announce-sep">◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <button className="announce-close" aria-label="Close announcements" onClick={() => setClosed(true)}>
+        <Icon name="x" size={13} />
+      </button>
+    </div>
+  );
+};
+
+Object.assign(window, { Topbar, Navbar, Footer, FloatingCTA, AnnouncementBanner, DEPARTMENTS, NAV_ITEMS, VISITOR_LABELS });

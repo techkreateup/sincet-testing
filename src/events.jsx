@@ -24,6 +24,9 @@ const EventsPage = ({ go }) => {
   return (
     <>
       <section className="page-hero">
+        <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.38 }}>
+          <source src="uploads/campus-promo.mp4" type="video/mp4" />
+        </video>
         <div className="container">
           <div className="crumb">Home <span className="arr">›</span> Events & News</div>
           <h1>Things happening at SINCET this season.</h1>
@@ -40,7 +43,7 @@ const EventsPage = ({ go }) => {
           <div className="grid-3">
             {events.filter(e => e.featured).map((e, i) => (
               <div key={e.title} className="card card-hover" style={{ overflow: "hidden" }}>
-                <AIImage label={e.title} aspect="16/9" tone={["navy", "blue", "emerald"][i]} style={{ borderRadius: 0 }} />
+                <AIImage label={e.title} aspect="16/9" tone={["navy", "blue", "emerald"][i]} src={["https://sincet.ac.in/images/news_and_events/hack1.jpeg","https://sincet.ac.in/images/news_and_events/placement.jpeg","https://sincet.ac.in/images/news_and_events/adm1.jpeg"][i]} style={{ borderRadius: 0 }} />
                 <div className="card-pad">
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <span className="pill pill-blue">{e.tag}</span>

@@ -124,12 +124,19 @@ const App = () => {
       case "about": page = <AboutPage go={go} />; break;
       case "academics": page = <AcademicsPage go={go} />; break;
       case "departments": page = <DepartmentsListPage go={go} />; break;
+      case "library": page = <LibraryPage go={go} />; break;
       case "admissions": page = <AdmissionsPage go={go} />; break;
       case "placements": page = <PlacementsPage go={go} />; break;
       case "recruiters": page = <RecruitersPage go={go} />; break;
       case "campus": page = <CampusPage go={go} />; break;
       case "infrastructure": page = <InfrastructurePage go={go} />; break;
       case "research": page = <ResearchPage go={go} />; break;
+      case "iqac": page = <IQACPage go={go} />; break;
+      case "naac": page = <NAACPage go={go} />; break;
+      case "careers": page = <CareersPage go={go} />; break;
+      case "coe": page = <COEPage go={go} />; break;
+      case "gallery": page = <GalleryPage go={go} />; break;
+      case "nirf": page = <NIRFPage go={go} />; break;
       case "events": page = <EventsPage go={go} />; break;
       case "alumni": page = <AlumniPage go={go} />; break;
       case "contact": page = <ContactPage go={go} />; break;
@@ -146,8 +153,11 @@ const App = () => {
 
   return (
     <div className="app" ref={mainRef}>
-      <Topbar />
-      <Navbar page={navKey} go={go} visitorType={visitorType} />
+      <div className="site-header">
+        <Topbar />
+        <Navbar page={navKey} go={go} visitorType={visitorType} />
+        <AnnouncementBanner go={go} />
+      </div>
       <main data-screen-label={route}>{page}</main>
       <Footer go={go} />
 

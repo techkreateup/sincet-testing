@@ -77,7 +77,7 @@ const ResearchPage = ({ go }) => (
             { tag: "DST Funded · ₹38L", title: "Solar-powered desalination", dept: "MECH × CIVIL", body: "Low-cost desalination unit for coastal villages." },
           ].map((p, i) => (
             <div key={p.title} className="card card-hover" style={{ overflow: "hidden" }}>
-              <AIImage label={"Project · " + p.title} aspect="16/10" tone={["navy", "blue", "emerald", "light"][i % 4]} style={{ borderRadius: 0 }} />
+              <AIImage label={"Project · " + p.title} aspect="16/10" tone={["navy", "blue", "emerald", "light"][i % 4]} src={["https://sincet.ac.in/images/news_and_events/ece.jpeg","https://sincet.ac.in/images/news_and_events/college.jpg","https://sincet.ac.in/images/news_and_events/datascience.jpeg","https://sincet.ac.in/images/news_and_events/ece2.jpeg","https://sincet.ac.in/images/news_and_events/TECH.jpeg","https://sincet.ac.in/images/news_and_events/agri.jpeg"][i]} style={{ borderRadius: 0 }} />
               <div className="card-pad">
                 <span className="pill pill-blue">{p.tag}</span>
                 <h3 style={{ fontSize: 18, fontWeight: 600, marginTop: 14 }}>{p.title}</h3>
@@ -97,7 +97,7 @@ const ResearchPage = ({ go }) => (
           <h2>A maker-space that runs all year.</h2>
         </div>
         <div className="grid-2" style={{ gap: 48, alignItems: "center" }}>
-          <AIImage label="SINCET Innovation Centre · maker space" aspect="4/3" tone="blue" />
+          <AIImage label="SINCET Innovation Centre · maker space" aspect="4/3" tone="blue" src="https://sincet.ac.in/images/news_and_events/coe.jpg" />
           <div>
             <p style={{ fontSize: 16.5, color: "var(--ink-3)", lineHeight: 1.7 }}>The SINCET Innovation Centre is a 5,000 sq.ft maker-space open 24×7 to students. PCB fabrication, 3D printing, electronics bay, robotics arena, woodworking — and a board of mentors from industry on speed dial.</p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 28 }}>

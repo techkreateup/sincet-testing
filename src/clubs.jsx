@@ -3,18 +3,18 @@
 const ClubsPage = ({ go }) => {
   const [filter, setFilter] = useState("all");
   const clubs = [
-    { name: "Coding Club", icon: "code", cat: "Technical", members: 180, desc: "Competitive programming, DSA practice, code challenges, and hackathon prep." },
-    { name: "Robotics Club", icon: "cpu", cat: "Technical", members: 85, desc: "Robot design, embedded programming, autonomous systems and competitions." },
-    { name: "AI Club", icon: "sparkle", cat: "Technical", members: 120, desc: "ML workshops, Kaggle teams, applied AI projects and research discussions." },
-    { name: "Design Club", icon: "eye", cat: "Technical", members: 60, desc: "UI/UX design, prototyping, design thinking workshops and portfolio reviews." },
-    { name: "Innovation Club", icon: "bolt", cat: "Technical", members: 45, desc: "Ideation, prototyping, patent filing support and startup incubation." },
-    { name: "IEEE Student Branch", icon: "globe", cat: "Technical", members: 150, desc: "Technical paper presentations, guest lectures, national competitions." },
-    { name: "Entrepreneurship Cell", icon: "rocket", cat: "Professional", members: 65, desc: "Business plan competitions, startup mentoring, investor pitches." },
-    { name: "Media Club", icon: "video", cat: "Creative", members: 70, desc: "College magazine, social media, content creation and campus journalism." },
-    { name: "Photography Club", icon: "camera", cat: "Creative", members: 90, desc: "Photo walks, workshops, exhibition curation and event documentation." },
-    { name: "Cultural Club", icon: "star", cat: "Cultural", members: 200, desc: "Dance, music, drama, art — organises Spectrum fest and cultural week." },
-    { name: "Sports League", icon: "trophy", cat: "Sports", members: 200, desc: "Inter-college tournaments, fitness programmes, sports day coordination." },
-    { name: "NSS / Social Service", icon: "leaf", cat: "Social", members: 110, desc: "Community drives, blood donation, village adoption and awareness camps." },
+    { name: "Coding Club", icon: "code", cat: "Technical", members: 180, desc: "Competitive programming, DSA practice, code challenges, and hackathon prep.", src: "https://sincet.ac.in/images/news_and_events/skill_lapss.jpg" },
+    { name: "Robotics Club", icon: "cpu", cat: "Technical", members: 85, desc: "Robot design, embedded programming, autonomous systems and competitions.", src: "https://sincet.ac.in/images/news_and_events/hack1.jpeg" },
+    { name: "AI Club", icon: "sparkle", cat: "Technical", members: 120, desc: "ML workshops, Kaggle teams, applied AI projects and research discussions.", src: "https://sincet.ac.in/images/news_and_events/ai.jpeg" },
+    { name: "Design Club", icon: "eye", cat: "Technical", members: 60, desc: "UI/UX design, prototyping, design thinking workshops and portfolio reviews.", src: "https://sincet.ac.in/images/news_and_events/domain.jpeg" },
+    { name: "Innovation Club", icon: "bolt", cat: "Technical", members: 45, desc: "Ideation, prototyping, patent filing support and startup incubation.", src: "https://sincet.ac.in/images/news_and_events/coe.jpg" },
+    { name: "IEEE Student Branch", icon: "globe", cat: "Technical", members: 150, desc: "Technical paper presentations, guest lectures, national competitions.", src: "https://sincet.ac.in/images/news_and_events/techfest.jpeg" },
+    { name: "Entrepreneurship Cell", icon: "rocket", cat: "Professional", members: 65, desc: "Business plan competitions, startup mentoring, investor pitches.", src: "https://sincet.ac.in/images/news_and_events/expo-newton.jpg" },
+    { name: "Media Club", icon: "video", cat: "Creative", members: 70, desc: "College magazine, social media, content creation and campus journalism.", src: "https://sincet.ac.in/images/news_and_events/vibe.jpeg" },
+    { name: "Photography Club", icon: "camera", cat: "Creative", members: 90, desc: "Photo walks, workshops, exhibition curation and event documentation.", src: "https://sincet.ac.in/images/news_and_events/vibe1.jpeg" },
+    { name: "Cultural Club", icon: "star", cat: "Cultural", members: 200, desc: "Dance, music, drama, art — organises Spectrum fest and cultural week.", src: "https://sincet.ac.in/images/news_and_events/pongal1.jpeg" },
+    { name: "Sports League", icon: "trophy", cat: "Sports", members: 200, desc: "Inter-college tournaments, fitness programmes, sports day coordination.", src: "https://sincet.ac.in/images/news_and_events/sports_boys.jpg" },
+    { name: "NSS / Social Service", icon: "leaf", cat: "Social", members: 110, desc: "Community drives, blood donation, village adoption and awareness camps.", src: "https://sincet.ac.in/images/news_and_events/awarness.jpeg" },
   ];
   const cats = ["all", "Technical", "Creative", "Cultural", "Sports", "Professional", "Social"];
   const filtered = filter === "all" ? clubs : clubs.filter(c => c.cat === filter);
@@ -54,7 +54,7 @@ const ClubsPage = ({ go }) => {
             {filtered.map((c, i) => (
               <FadeIn key={c.name} delay={i * 50}>
                 <div className="card card-hover" style={{ overflow: "hidden" }}>
-                  <AIImage label={c.name + " · activity"} aspect="16/10" tone={["maroon", "gold", "navy", "dark"][i % 4]} style={{ borderRadius: 0 }} />
+                  <AIImage label={c.name + " · activity"} aspect="16/10" tone={["maroon", "gold", "navy", "dark"][i % 4]} src={c.src} style={{ borderRadius: 0 }} />
                   <div className="card-pad">
                     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
                       <div style={{ width: 44, height: 44, borderRadius: 12, background: i % 2 === 0 ? "var(--maroon-soft)" : "var(--gold-soft)", color: i % 2 === 0 ? "var(--maroon)" : "var(--gold)", display: "grid", placeItems: "center" }}>

@@ -163,7 +163,7 @@ const ProgramsOverview = ({ go }) => (
           <a key={d.key} href="#" className="dept-card" onClick={(e) => { e.preventDefault(); go("department:" + d.key); }}>
             <div className="img">
               <div className="img-tag">{d.short}</div>
-              <div className="img-label">realistic visual · {d.name} lab</div>
+              {DEPARTMENT_DATA[d.key] && DEPARTMENT_DATA[d.key].img && <img src={DEPARTMENT_DATA[d.key].img} alt={d.name} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.65 }} />}
             </div>
             <div className="body">
               <h3>{d.name}</h3>
@@ -294,9 +294,9 @@ const JourneySection = () => {
           <p>A single, sequenced map every SINCET student follows.</p>
           <GoldLine style={{ margin: "14px auto 0" }} />
         </div>
-        <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 24, padding: "48px 32px", position: "relative" }}>
-          <AnimatedJourneyLine />
+        <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 24, padding: "48px 32px" }}>
           <div className="journey">
+            <AnimatedJourneyLine />
             {steps.map(s => (
               <div key={s.n} className={"journey-step" + (s.done ? " done" : "")}>
                 <div className="dot">{s.n}</div>

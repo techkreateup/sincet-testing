@@ -3,6 +3,9 @@
 const AboutPage = ({ go }) => (
   <>
     <section className="page-hero">
+      <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.38 }}>
+        <source src="uploads/campus-promo.mp4" type="video/mp4" />
+      </video>
       <div className="container">
         <div className="crumb">Home <span className="arr">›</span> About SINCET</div>
         <h1>Engineering minds. Shaping futures. Since 2009.</h1>
@@ -29,7 +32,7 @@ const AboutPage = ({ go }) => (
               <button className="btn btn-outline">Download annual report</button>
             </div>
           </div>
-          <AIImage label="Founders block · Heritage campus" aspect="4/5" tone="navy" />
+          <AIImage label="Founders block · Heritage campus" aspect="4/5" tone="navy" src="https://sincet.ac.in/images/news_and_events/college.jpg" />
         </div>
       </div>
     </section>
@@ -72,7 +75,7 @@ const AboutPage = ({ go }) => (
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 56, alignItems: "start" }}>
           <div>
-            <AIImage label="Principal portrait" aspect="3/4" tone="light" />
+            <AIImage label="Principal portrait" aspect="3/4" tone="light" src="https://sincet.ac.in/images/news_and_events/college_1.jpg" />
             <div style={{ marginTop: 16 }}>
               <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18 }}>Dr. R. Karthikeyan</div>
               <div style={{ color: "var(--ink-3)", fontSize: 13.5 }}>Principal · M.Tech, PhD (IIT Madras)</div>

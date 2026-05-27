@@ -1,78 +1,128 @@
 /* home.jsx — Hero, Marquee, Student Projects, Achievements + HomePage assembler (v2 premium) */
 
-const HeroSection = ({ go }) => (
-  <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
-    {/* Animated gradient bg */}
-    <div className="hero-shimmer" style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #fff 0%, var(--cream) 25%, rgba(139,31,31,.04) 50%, var(--cream) 75%, #fff 100%)", backgroundSize: "200% 200%", pointerEvents: "none" }} />
-    {/* Decorative dots */}
-    <div style={{ position: "absolute", top: 60, right: "8%", width: 200, height: 200, backgroundImage: "radial-gradient(circle, var(--line-2) 1px, transparent 1px)", backgroundSize: "18px 18px", opacity: .4, pointerEvents: "none" }} />
-    <div className="container" style={{ position: "relative" }}>
-      <div className="hero-grid">
-        <div>
-          <span className="hero-eyebrow" style={{ animation: "fadeInUp .6s cubic-bezier(.22,1,.36,1) .1s both" }}>
-            <span className="badge">2026</span>
-            Admissions open · Apply by July 15
-          </span>
-          <h1 style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .2s both" }}>
-            Engineering your <span className="accent">future</span> with innovation, skills <span className="ital">&</span> career success.
-          </h1>
-          <p className="hero-sub" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .35s both" }}>Industry-focused engineering programs. Smart learning spaces. Placement-driven training. Built for a generation of engineers ready for tomorrow.</p>
-          <div className="hero-ctas" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .45s both" }}>
-            <button className="btn btn-blue btn-lg" onClick={() => go("admissions")}>Apply Now <Icon name="arrow" size={15} className="btn-arrow" /></button>
-            <button className="btn btn-outline btn-lg"><Icon name="download" size={15} /> Download Brochure</button>
-            <button className="btn btn-ghost btn-lg" onClick={() => go("campus")}><Icon name="play" size={13} /> Book Campus Visit</button>
-            <button className="btn btn-wa btn-lg"><Icon name="wa" size={15} /> WhatsApp Enquiry</button>
-          </div>
-          <div className="hero-meta" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .55s both" }}>
-            <div className="hero-meta-item"><span className="num"><Counter to={98} suffix="%" /></span><span className="lbl">Placement rate (2025)</span></div>
-            <div className="hero-meta-item"><span className="num">₹<Counter to={24.5} decimals={1} suffix=" LPA" /></span><span className="lbl">Highest package</span></div>
-            <div className="hero-meta-item"><span className="num"><Counter to={320} suffix="+" /></span><span className="lbl">Recruiter network</span></div>
-            <div className="hero-meta-item"><span className="num"><Counter to={9} /></span><span className="lbl">Engineering programs</span></div>
+const HeroCarousel = () => {
+  const slides = [
+    { type: "image", src: "https://sincet.ac.in/images/banner/mainbnr.jpeg", label: "SINCET · CAMPUS 360°", caption: "A learning environment engineered for industry." },
+    { type: "video", src: "uploads/campus-promo.mp4", label: "SINCET · CAMPUS TOUR", caption: "38 acres of innovation and learning." },
+    { type: "image", src: "https://sincet.ac.in/images/news_and_events/college.jpg", label: "SINCET · CAMPUS LIFE", caption: "World-class facilities for modern engineers." },
+    { type: "image", src: "https://sincet.ac.in/images/news_and_events/hack1.jpeg", label: "SINCET · INNOVATION", caption: "Hackathons, research & a thriving tech community." },
+  ];
+  const [active, setActive] = React.useState(0);
+  const vidRef = React.useRef(null);
+  React.useEffect(() => {
+    const t = setTimeout(() => setActive(a => (a + 1) % slides.length), 3000);
+    return () => clearTimeout(t);
+  }, [active]);
+  React.useEffect(() => {
+    if (slides[active].type === "video" && vidRef.current) {
+      vidRef.current.currentTime = 0;
+      vidRef.current.play().catch(() => {});
+    }
+  }, [active]);
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      {slides.map((s, i) => (
+        <div key={i} style={{ position: "absolute", inset: 0, opacity: i === active ? 1 : 0, transition: "opacity .7s ease", pointerEvents: i === active ? "auto" : "none" }}>
+          {s.type === "image"
+            ? <img src={s.src} alt={s.caption} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            : <video ref={vidRef} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}>
+                <source src={s.src} type="video/mp4" />
+              </video>
+          }
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "52px 22px 48px", background: "linear-gradient(transparent, rgba(17,13,15,.72))", color: "#fff" }}>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: ".18em", color: "rgba(255,255,255,.5)" }}>{s.label}</div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 19, marginTop: 5, letterSpacing: "-.02em" }}>{s.caption}</div>
           </div>
         </div>
-        <div style={{ position: "relative", animation: "fadeInUp .8s cubic-bezier(.22,1,.36,1) .3s both" }}>
-          <div className="hero-visual" style={{ boxShadow: "0 40px 80px -30px rgba(28,24,30,.35)" }}>
-            <div className="hero-imageframe">
-              <div className="placeholder-label">realistic visual · engineering students at innovation lab</div>
-              <svg viewBox="0 0 400 500" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: .25 }}>
-                <g stroke="rgba(255,255,255,.3)" fill="none" strokeWidth="0.8">
-                  <circle cx="200" cy="260" r="160" /><circle cx="200" cy="260" r="110" /><circle cx="200" cy="260" r="60" />
-                  <line x1="40" y1="260" x2="360" y2="260" /><line x1="200" y1="100" x2="200" y2="420" />
-                </g>
-                <g fill="rgba(184,134,45,.6)"><circle cx="200" cy="260" r="5" /><circle cx="280" cy="180" r="3" /><circle cx="120" cy="340" r="3" /></g>
-              </svg>
-              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "60px 28px 28px", background: "linear-gradient(transparent, rgba(17,13,15,.7))", color: "#fff" }}>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "rgba(255,255,255,.55)" }}>SINCET · CAMPUS 360°</div>
-                <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 22, marginTop: 6, letterSpacing: "-.02em" }}>A learning environment engineered for industry.</div>
+      ))}
+      <button onClick={() => setActive(a => (a - 1 + slides.length) % slides.length)} style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", zIndex: 10, background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.28)", borderRadius: "50%", width: 34, height: 34, display: "grid", placeItems: "center", cursor: "pointer", color: "#fff", fontSize: 20, lineHeight: 1, backdropFilter: "blur(6px)" }}>‹</button>
+      <button onClick={() => setActive(a => (a + 1) % slides.length)} style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", zIndex: 10, background: "rgba(255,255,255,.14)", border: "1px solid rgba(255,255,255,.28)", borderRadius: "50%", width: 34, height: 34, display: "grid", placeItems: "center", cursor: "pointer", color: "#fff", fontSize: 20, lineHeight: 1, backdropFilter: "blur(6px)" }}>›</button>
+      <div style={{ position: "absolute", bottom: 14, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 5, zIndex: 10 }}>
+        {slides.map((_, i) => (
+          <button key={i} onClick={() => setActive(i)} style={{ width: i === active ? 22 : 6, height: 6, borderRadius: 3, background: i === active ? "#fff" : "rgba(255,255,255,.38)", border: "none", padding: 0, cursor: "pointer", transition: "all .3s ease" }} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const HeroSection = ({ go }) => {
+  const [showVideo, setShowVideo] = React.useState(false);
+  return (
+    <>
+      <section className="hero" style={{ position: "relative", overflow: "hidden" }}>
+        {/* Animated gradient bg */}
+        <div className="hero-shimmer" style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #fff 0%, var(--cream) 25%, rgba(139,31,31,.04) 50%, var(--cream) 75%, #fff 100%)", backgroundSize: "200% 200%", pointerEvents: "none" }} />
+        {/* Decorative dots */}
+        <div style={{ position: "absolute", top: 60, right: "8%", width: 200, height: 200, backgroundImage: "radial-gradient(circle, var(--line-2) 1px, transparent 1px)", backgroundSize: "18px 18px", opacity: .4, pointerEvents: "none" }} />
+        <div className="container" style={{ position: "relative" }}>
+          <div className="hero-grid">
+            <div>
+              <span className="hero-eyebrow" style={{ animation: "fadeInUp .6s cubic-bezier(.22,1,.36,1) .1s both" }}>
+                <span className="badge">2026</span>
+                Admissions open · Apply by July 15
+              </span>
+              <h1 style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .2s both" }}>
+                Engineering your <span className="accent">future</span> with innovation, skills <span className="ital">&</span> career success.
+              </h1>
+              <p className="hero-sub" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .35s both" }}>Industry-focused engineering programs. Smart learning spaces. Placement-driven training. Built for a generation of engineers ready for tomorrow.</p>
+              <div className="hero-ctas" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .45s both" }}>
+                <button className="btn btn-blue btn-lg" onClick={() => go("admissions")}>Apply Now <Icon name="arrow" size={15} className="btn-arrow" /></button>
+                <button className="btn btn-outline btn-lg"><Icon name="download" size={15} /> Download Brochure</button>
+                <button className="btn btn-ghost btn-lg" onClick={() => setShowVideo(true)}><Icon name="play" size={13} /> Watch Campus Tour</button>
+                <button className="btn btn-wa btn-lg"><Icon name="wa" size={15} /> WhatsApp Enquiry</button>
+              </div>
+              <div className="hero-meta" style={{ animation: "fadeInUp .7s cubic-bezier(.22,1,.36,1) .55s both" }}>
+                <div className="hero-meta-item"><span className="num"><Counter to={98} suffix="%" /></span><span className="lbl">Placement rate (2025)</span></div>
+                <div className="hero-meta-item"><span className="num">₹<Counter to={24.5} decimals={1} suffix=" LPA" /></span><span className="lbl">Highest package</span></div>
+                <div className="hero-meta-item"><span className="num"><Counter to={320} suffix="+" /></span><span className="lbl">Recruiter network</span></div>
+                <div className="hero-meta-item"><span className="num"><Counter to={9} /></span><span className="lbl">Engineering programs</span></div>
+              </div>
+            </div>
+            <div style={{ position: "relative", animation: "fadeInUp .8s cubic-bezier(.22,1,.36,1) .3s both" }}>
+              <div className="hero-visual" style={{ boxShadow: "0 40px 80px -30px rgba(28,24,30,.35)" }}>
+                <div className="hero-imageframe">
+                  <HeroCarousel />
+                </div>
+              </div>
+              <div className="hero-float-card hero-float-1">
+                <div className="label">Live · 2026 Intake</div>
+                <span className="val">1,440</span>
+                <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 6 }}>Seats across 9 programs</div>
+              </div>
+              <div className="hero-float-card hero-float-2">
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                  <div style={{ width: 28, height: 28, borderRadius: 8, background: "var(--gold-soft)", display: "grid", placeItems: "center", color: "var(--gold)" }}><Icon name="award" size={15} /></div>
+                  <div className="label" style={{ margin: 0 }}>NAAC A+ · NBA</div>
+                </div>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--navy-900)" }}>Accredited Excellence</div>
+              </div>
+              <div className="hero-float-card hero-float-3">
+                <div className="label">Top Recruiters</div>
+                <div style={{ display: "flex", gap: 4, marginTop: 6 }}>
+                  {["T", "I", "W", "Z", "+"].map((c, i) => (
+                    <div key={i} style={{ width: 28, height: 28, borderRadius: "50%", background: ["var(--maroon)", "var(--gold)", "var(--navy-900)", "#c9a44b", "var(--bg-3)"][i], color: i === 4 ? "var(--navy-900)" : "#fff", display: "grid", placeItems: "center", fontSize: 11, fontWeight: 700, fontFamily: "var(--font-display)" }}>{c}</div>
+                  ))}
+                </div>
+                <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 8 }}>320+ companies in 2025</div>
               </div>
             </div>
           </div>
-          <div className="hero-float-card hero-float-1">
-            <div className="label">Live · 2026 Intake</div>
-            <span className="val">1,440</span>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 6 }}>Seats across 9 programs</div>
-          </div>
-          <div className="hero-float-card hero-float-2">
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-              <div style={{ width: 28, height: 28, borderRadius: 8, background: "var(--gold-soft)", display: "grid", placeItems: "center", color: "var(--gold)" }}><Icon name="award" size={15} /></div>
-              <div className="label" style={{ margin: 0 }}>NAAC A+ · NBA</div>
-            </div>
-            <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--navy-900)" }}>Accredited Excellence</div>
-          </div>
-          <div className="hero-float-card hero-float-3">
-            <div className="label">Top Recruiters</div>
-            <div style={{ display: "flex", gap: 4, marginTop: 6 }}>
-              {["T", "I", "W", "Z", "+"].map((c, i) => (
-                <div key={i} style={{ width: 28, height: 28, borderRadius: "50%", background: ["var(--maroon)", "var(--gold)", "var(--navy-900)", "#c9a44b", "var(--bg-3)"][i], color: i === 4 ? "var(--navy-900)" : "#fff", display: "grid", placeItems: "center", fontSize: 11, fontWeight: 700, fontFamily: "var(--font-display)" }}>{c}</div>
-              ))}
-            </div>
-            <div style={{ fontSize: 11.5, color: "var(--ink-3)", marginTop: 8 }}>320+ companies in 2025</div>
+        </div>
+      </section>
+      {showVideo && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.88)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(6px)" }} onClick={() => setShowVideo(false)}>
+          <div style={{ position: "relative", maxWidth: 900, width: "92vw", borderRadius: 16, overflow: "hidden", boxShadow: "0 40px 80px rgba(0,0,0,.5)" }} onClick={e => e.stopPropagation()}>
+            <video autoPlay controls style={{ width: "100%", display: "block" }}>
+              <source src="uploads/campus-promo.mp4" type="video/mp4" />
+            </video>
+            <button onClick={() => setShowVideo(false)} style={{ position: "absolute", top: 12, right: 12, background: "rgba(0,0,0,.6)", border: "none", borderRadius: "50%", width: 38, height: 38, color: "#fff", cursor: "pointer", display: "grid", placeItems: "center", fontSize: 22 }}>×</button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-);
+      )}
+    </>
+  );
+};
 
 const RecruiterMarquee = () => {
   const names = ["TCS", "Infosys", "Wipro", "Cognizant", "Zoho", "HCL", "Capgemini", "Mindtree", "L&T", "Bosch", "Hexaware", "Mahindra", "TVS", "Hyundai", "Tech Mahindra", "Accenture"];
@@ -120,7 +170,7 @@ const StudentProjectsSection = () => {
         {filtered.length > 0 && (
           <SectionReveal>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 24, background: "#fff", border: "1px solid var(--line)", borderRadius: 24, overflow: "hidden", borderTop: "3px solid var(--gold)" }}>
-              <AIImage label={"Featured · " + filtered[0].title} aspect="auto" tone="maroon" style={{ borderRadius: 0, minHeight: 280 }} />
+              <AIImage label={"Featured · " + filtered[0].title} aspect="auto" tone="maroon" src="https://sincet.ac.in/images/news_and_events/projectachievements.jpeg" style={{ borderRadius: 0, minHeight: 280 }} />
               <div style={{ padding: "32px 36px 32px 12px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                 <span className="pill pill-gold" style={{ alignSelf: "start" }}>Featured Project</span>
                 <h3 style={{ fontSize: 26, fontWeight: 700, marginTop: 14 }}>{filtered[0].title}</h3>
@@ -144,7 +194,7 @@ const StudentProjectsSection = () => {
             <FadeIn key={p.title} delay={i * 100}>
               <div className="card card-hover card-gold-accent" style={{ overflow: "hidden" }}>
                 <div style={{ position: "relative", overflow: "hidden" }}>
-                  <AIImage label={"Project · " + p.title} aspect="16/10" tone={["maroon", "gold", "navy", "dark"][i % 4]} style={{ borderRadius: 0 }} />
+                  <AIImage label={"Project · " + p.title} aspect="16/10" tone={["maroon", "gold", "navy", "dark"][i % 4]} src={["https://sincet.ac.in/images/news_and_events/hack1.jpeg","https://sincet.ac.in/images/news_and_events/hack.jpeg","https://sincet.ac.in/images/news_and_events/TECH.jpeg","https://sincet.ac.in/images/news_and_events/TECH1.jpeg","https://sincet.ac.in/images/news_and_events/intern.jpeg"][i % 5]} style={{ borderRadius: 0 }} />
                   <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "40px 16px 12px", background: "linear-gradient(transparent, rgba(0,0,0,.6))" }}>
                     <span className="pill pill-dark" style={{ fontSize: 10 }}>{p.domain}</span>
                   </div>

@@ -93,8 +93,8 @@ const PlacementsPage = ({ go }) => (
           <h2>What we do every year to get you placed.</h2>
         </div>
         <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 24, padding: 36 }}>
-          <div className="journey-line" style={{ left: "6%", right: "6%" }} />
           <div className="journey">
+            <div className="journey-line" style={{ left: "6%", right: "6%" }} />
             {[
               { n: "Y1", title: "Foundation", body: "Aptitude basics, communication" },
               { n: "Y2", title: "Skill drills", body: "Tool training, certifications" },
@@ -123,7 +123,9 @@ const PlacementsPage = ({ go }) => (
         </div>
         <div className="recruiter-grid">
           {["TCS", "Infosys", "Wipro", "Cognizant", "Zoho", "HCL", "Capgemini", "Mindtree", "L&T", "Bosch", "Hexaware", "Mahindra", "TVS Motors", "Hyundai", "Tech Mahindra", "Accenture", "Mu Sigma", "Freshworks", "Fractal", "Tessolve", "Renesas", "ZS", "TI", "Tiger Analytics"].map(n => (
-            <div key={n} className="recruiter-cell">{n}</div>
+            <div key={n} className="recruiter-cell">
+              <CompanyLogo name={n} height={36} showName={true} />
+            </div>
           ))}
         </div>
       </div>

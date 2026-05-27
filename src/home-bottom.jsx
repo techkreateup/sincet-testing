@@ -13,7 +13,12 @@ const InfraPreview = ({ go }) => (
       </div>
       <div className="bento">
         <div className="b b-4" style={{ padding: 0, overflow: "hidden" }}>
-          <AIImage label="Campus aerial · 38-acre campus" aspect="16/9" tone="navy" style={{ borderRadius: 0 }} />
+          <div style={{ position: "relative", aspectRatio: "16/9", overflow: "hidden", background: "var(--navy-900)" }}>
+            <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}>
+              <source src="uploads/campus-hero.mp4" type="video/mp4" />
+            </video>
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 55%, rgba(17,13,15,.45))" }} />
+          </div>
           <div style={{ padding: 28 }}>
             <h3 style={{ fontSize: 22 }}>The 38-acre campus</h3>
             <p className="text-muted text-small mt-2">Six academic blocks, two hostel complexes, 42 labs, 60K-volume library, innovation hub, sports complex and a 1,200-seat auditorium.</p>
@@ -42,10 +47,10 @@ const InfraPreview = ({ go }) => (
             ))}
           </div>
         </div>
-        <div className="b b-3"><AIImage label="Innovation centre" aspect="4/3" tone="maroon" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Innovation centre</h3><p className="text-muted text-small mt-2">Maker-space with PCB fab, 3D printing, electronics & robotics bays.</p></div>
-        <div className="b b-3"><AIImage label="Smart classrooms" aspect="4/3" tone="gold" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Smart classrooms</h3><p className="text-muted text-small mt-2">Connected boards, lecture capture, student-response systems.</p></div>
-        <div className="b b-3"><AIImage label="Hostels & cafeteria" aspect="4/3" tone="dark" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Living spaces</h3><p className="text-muted text-small mt-2">1,200 beds across 4 hostels, mess with dietary options, common rooms.</p></div>
-        <div className="b b-3"><AIImage label="Sports complex" aspect="4/3" tone="navy" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Sports complex</h3><p className="text-muted text-small mt-2">Outdoor courts, indoor stadium, gym, athletics track.</p></div>
+        <div className="b b-3"><AIImage label="Innovation centre" aspect="4/3" tone="maroon" src="https://sincet.ac.in/images/news_and_events/coe.jpg" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Innovation centre</h3><p className="text-muted text-small mt-2">Maker-space with PCB fab, 3D printing, electronics & robotics bays.</p></div>
+        <div className="b b-3"><AIImage label="Smart classrooms" aspect="4/3" tone="gold" src="https://sincet.ac.in/images/news_and_events/skill_lab.jpg" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Smart classrooms</h3><p className="text-muted text-small mt-2">Connected boards, lecture capture, student-response systems.</p></div>
+        <div className="b b-3"><AIImage label="Hostels & cafeteria" aspect="4/3" tone="dark" src="https://sincet.ac.in/images/news_and_events/college_2.jpg" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Living spaces</h3><p className="text-muted text-small mt-2">1,200 beds across 4 hostels, mess with dietary options, common rooms.</p></div>
+        <div className="b b-3"><AIImage label="Sports complex" aspect="4/3" tone="navy" src="https://sincet.ac.in/images/news_and_events/sports_boys.jpg" style={{ marginBottom: 14 }} /><h3 style={{ fontSize: 18 }}>Sports complex</h3><p className="text-muted text-small mt-2">Outdoor courts, indoor stadium, gym, athletics track.</p></div>
       </div>
     </div>
   </section>
@@ -199,22 +204,29 @@ const RecruiterWallSection = ({ go }) => {
         <div className="recruiter-grid">
           {companies.map(n => (
             <div key={n} className="recruiter-cell">
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--bg-3)", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 16, color: "var(--ink-3)" }}>{n[0]}</div>
-                <span style={{ fontSize: 12 }}>{n}</span>
-              </div>
+              <CompanyLogo name={n} height={40} showName={true} />
             </div>
           ))}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 32, alignItems: "center", flexWrap: "wrap", gap: 16 }}>
-          <p className="text-muted text-small">320+ companies recruit from SINCET. Logo placeholders shown — ready for official logos.</p>
+          <p className="text-muted text-small">320+ companies recruit from SINCET every season.</p>
           <button className="btn btn-outline" onClick={() => go("recruiters")}>For recruiters <Icon name="arrow" size={13} className="btn-arrow" /></button>
         </div>
         <div style={{ marginTop: 32, display: "flex", gap: 12, flexWrap: "wrap" }}>
-          {["NAAC", "NBA", "AICTE", "Anna University", "NIRF", "IQAC"].map(b => (
-            <div key={b} style={{ flex: "1 1 140px", padding: 18, background: "var(--cream)", border: "1px solid var(--line)", borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-              <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--bg-3)", border: "1px dashed var(--line-2)", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 11, color: "var(--ink-3)", letterSpacing: ".06em" }}>LOGO</div>
-              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2)" }}>{b}</span>
+          {[
+            { name: "NAAC", logo: "https://sincet.ac.in/images/logo/new-log/naac-logo.jpg" },
+            { name: "NBA", logo: null },
+            { name: "AICTE", logo: null },
+            { name: "Anna University", logo: null },
+            { name: "NIRF", logo: "https://sincet.ac.in/images/logo/new-log/nirf-logo.jpg" },
+            { name: "IQAC", logo: null },
+          ].map(b => (
+            <div key={b.name} style={{ flex: "1 1 140px", padding: 18, background: "var(--cream)", border: "1px solid var(--line)", borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+              {b.logo
+                ? <img src={b.logo} alt={b.name} style={{ width: 48, height: 48, objectFit: "contain", borderRadius: 8 }} />
+                : <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--bg-3)", border: "1px dashed var(--line-2)", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 11, color: "var(--ink-3)", letterSpacing: ".06em" }}>{b.name.slice(0, 4)}</div>
+              }
+              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2)" }}>{b.name}</span>
             </div>
           ))}
         </div>

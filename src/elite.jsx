@@ -83,7 +83,7 @@ const ELITEPage = ({ go }) => {
                 ))}
               </div>
             </div>
-            <AIImage label="ELITE Community · students collaborating on projects" aspect="4/5" tone="maroon" />
+            <AIImage label="ELITE Community · students collaborating on projects" aspect="4/5" tone="maroon" src="https://sincet.ac.in/images/news_and_events/elite.jpeg" />
           </div>
         </div>
       </section>
@@ -153,9 +153,9 @@ const ELITEPage = ({ go }) => {
             <h2>From curiosity to career-readiness.</h2>
             <GoldLine style={{ margin: "14px auto 0" }} />
           </div>
-          <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 24, padding: "48px 32px", position: "relative" }}>
-            <div className="journey-line" />
+          <div style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 24, padding: "48px 32px" }}>
             <div className="journey">
+              <div className="journey-line" />
               {[
                 { n: "01", title: "Choose Domain", body: "Pick what excites you" },
                 { n: "02", title: "Learn Skills", body: "Guided learning path" },
@@ -195,7 +195,7 @@ const ELITEPage = ({ go }) => {
             {filteredProjects.map((p, i) => (
               <FadeIn key={p.title} delay={i * 60}>
                 <div className="card card-hover card-gold-accent" style={{ overflow: "hidden" }}>
-                  <AIImage label={p.title} aspect="16/10" tone={["maroon", "gold", "navy"][i % 3]} style={{ borderRadius: 0 }} />
+                  <AIImage label={p.title} aspect="16/10" tone={["maroon", "gold", "navy"][i % 3]} src={["https://sincet.ac.in/images/news_and_events/elite1.jpeg","https://sincet.ac.in/images/news_and_events/elite2.jpeg","https://sincet.ac.in/images/news_and_events/elite3.jpeg","https://sincet.ac.in/images/news_and_events/elite4.jpeg","https://sincet.ac.in/images/news_and_events/elite1.jpeg","https://sincet.ac.in/images/news_and_events/elite2.jpeg"][i % 6]} style={{ borderRadius: 0 }} />
                   <div className="card-pad">
                     <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
                       <span className="pill pill-maroon">{p.domain}</span>
